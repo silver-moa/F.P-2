@@ -52,7 +52,7 @@
 
     .topbar {
       display:flex;
-      align-items:flex-start;
+      align-items:center;
       justify-content:space-between;
       gap:16px;
       min-height:40px;
@@ -60,13 +60,13 @@
 
     .title h1 {
       margin:0;
-      font-size:23px;
+      font-size:24px;
       line-height:1.05;
       letter-spacing:-0.03em;
     }
 
     .title p {
-      margin:8px 0 0;
+      margin:6px 0 0;
       color:var(--muted);
       font-size:12px;
     }
@@ -102,7 +102,7 @@
 
     .steps {
       display:flex;
-      gap:8px;
+      gap:10px;
       flex-wrap:wrap;
       align-items:center;
       color:var(--muted);
@@ -169,7 +169,7 @@
     .board {
       min-height:0;
       display:grid;
-      grid-template-columns: 175px minmax(0,1fr) 340px;
+      grid-template-columns: 235px minmax(0,1fr) 350px;
       gap:10px;
     }
 
@@ -195,6 +195,68 @@
       margin:0 0 10px;
       font-size:13px;
       letter-spacing:-0.01em;
+    }
+
+    .side-section {
+      padding-bottom:10px;
+      border-bottom:1px solid #eef2f7;
+    }
+
+    .role-tabs {
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:0;
+      border:1px solid var(--line);
+      border-radius:14px;
+      overflow:hidden;
+      background:#fff;
+    }
+
+    .role-tab {
+      padding:10px 8px;
+      text-align:center;
+      border-right:1px solid var(--line);
+      font-size:12px;
+      color:#334155;
+      background:#fff;
+    }
+
+    .role-tab:last-child { border-right:0; }
+
+    .role-tab.active {
+      background:#2563eb;
+      color:#fff;
+      font-weight:700;
+    }
+
+    .menu-list {
+      display:grid;
+      gap:6px;
+    }
+
+    .menu-item {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      padding:10px 10px;
+      border:1px solid var(--line);
+      border-radius:10px;
+      background:#fff;
+      font-size:12px;
+      color:#334155;
+    }
+
+    .menu-item.active {
+      background:#f8fbff;
+      color:#2563eb;
+      border-color:#d7e4ff;
+      font-weight:700;
+    }
+
+    .menu-item .count {
+      color:#64748b;
+      font-weight:600;
     }
 
     .filters {
@@ -317,6 +379,64 @@
     .card.amber .value { color:#f97316; }
     .card.green .value { color:var(--green); }
     .card.purple .value { color:#7c3aed; }
+
+    .status-strip {
+      display:grid;
+      grid-template-columns:repeat(6, minmax(0,1fr));
+      gap:8px;
+      margin-top:2px;
+    }
+
+    .status-card {
+      border:1px solid var(--line);
+      border-radius:14px;
+      background:#fff;
+      padding:6px 6px 5px;
+      min-height:58px;
+      display:flex;
+      flex-direction:column;
+      gap:4px;
+    }
+
+    .status-card .head {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:11px;
+      font-weight:700;
+    }
+
+    .status-card .head .count {
+      color:var(--muted);
+      font-weight:600;
+      font-size:10px;
+    }
+
+    .mini-box {
+      border:1px solid #edf2f7;
+      border-radius:12px;
+      background:#fff;
+      padding:4px 6px 4px;
+      display:flex;
+      flex-direction:column;
+      gap:2px;
+      min-height:28px;
+    }
+
+    .mini-box .task {
+      font-size:9px;
+      color:#0f172a;
+      font-weight:600;
+      line-height:1.1;
+    }
+
+    .mini-box .meta {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      color:var(--muted);
+      font-size:8px;
+    }
 
     .table-panel {
       display:flex;
@@ -717,8 +837,9 @@
 
     @media (max-width: 1500px) {
       .app { width:100vw; }
-      .board { grid-template-columns: 172px minmax(0,1fr) 340px; }
+      .board { grid-template-columns: 220px minmax(0,1fr) 340px; }
       .cards { grid-template-columns:repeat(3, minmax(0, 1fr)); }
+      .status-strip { grid-template-columns:repeat(3, minmax(0,1fr)); }
       .charts { grid-template-columns:1fr; }
     }
 
@@ -755,8 +876,29 @@
 
     <div class="board">
       <aside class="panel sidebar fade-in" id="sidebar">
-        <div>
-          <h3>필터</h3>
+        <div class="side-section">
+          <h3>역할 선택</h3>
+          <div class="role-tabs">
+            <div class="role-tab">현업담당자</div>
+            <div class="role-tab active">재무관리P</div>
+            <div class="role-tab">팀리드</div>
+          </div>
+        </div>
+
+        <div class="side-section">
+          <h3>업무 메뉴</h3>
+          <div class="menu-list">
+            <div class="menu-item"><span>내 신청건</span><span class="count"></span></div>
+            <div class="menu-item active"><span>검토 대기</span><span class="count">42</span></div>
+            <div class="menu-item"><span>보완 요청</span><span class="count">18</span></div>
+            <div class="menu-item"><span>질의/답변</span><span class="count">11</span></div>
+            <div class="menu-item"><span>AI 검토결과</span><span class="count"></span></div>
+            <div class="menu-item"><span>확정 이력</span><span class="count"></span></div>
+          </div>
+        </div>
+
+        <div class="side-section">
+          <h3>필터 (AI 레벨)</h3>
           <div class="filters" id="quickFilters"></div>
         </div>
 
@@ -794,7 +936,7 @@
         </div>
 
         <div class="sidebar-footer">
-          <button class="btn">초기화</button>
+          <button class="btn">필터 초기화</button>
           <button class="btn primary" id="filterBtn">검색</button>
         </div>
       </aside>
@@ -802,10 +944,12 @@
       <main class="main">
         <section class="cards" id="cards"></section>
 
+        <section class="status-strip" id="statusStrip"></section>
+
         <section class="panel table-panel" id="tablePanel">
           <div class="table-head">
             <div>
-              <h3>신청 내역 목록 <span id="countLabel" style="color:var(--muted);font-weight:600;">(128건)</span></h3>
+              <h3>신청건 목록 <span id="countLabel" style="color:var(--muted);font-weight:600;">(10 / 128건)</span></h3>
               <div class="subtitle">수십~수백 건 중 먼저 볼 특이 건을 선별</div>
             </div>
             <div class="table-tools">
@@ -813,7 +957,7 @@
                 <span>⌕</span>
                 <input id="searchInput" type="text" placeholder="업무명, 계정과목 검색" />
               </div>
-              <button class="download-btn">엑셀 다운로드</button>
+              <button class="download-btn">열람 설정</button>
             </div>
           </div>
           <div class="table-wrap">
@@ -1085,11 +1229,68 @@
 
     const kpis = [
       { label:"총 신청건", value:"128", unit:"건", meta:"(128건)", color:"blue" },
-      { label:"위험", value:"12", unit:"건", meta:"(9.4%)", color:"red" },
-      { label:"주의", value:"31", unit:"건", meta:"(24.2%)", color:"amber" },
-      { label:"신규검토", value:"18", unit:"건", meta:"(14.1%)", color:"blue" },
+      { label:"재무관리 검토대기", value:"42", unit:"건", meta:"", color:"amber" },
+      { label:"현업 보완요청", value:"18", unit:"건", meta:"", color:"purple" },
+      { label:"답변대기", value:"11", unit:"건", meta:"", color:"blue" },
+      { label:"위험", value:"12", unit:"건", meta:"", color:"red" },
       { label:"평균 신청초과폭", value:"+2.8%p", unit:"", meta:"(전사 기준 대비)", color:"green" },
-      { label:"질의 후보", value:"76", unit:"건", meta:"(발송 대기)", color:"purple" },
+    ];
+
+    const statusBlocks = [
+      {
+        title: "현업 작성",
+        count: 16,
+        tone: "blue",
+        items: [
+          ["모바일 상담 시스템 개선", "시스템운영팀", "신규검토", "06/20 마감"],
+          ["교육 프로그램 운영", "인재개발팀", "주의", "06/21 마감"]
+        ]
+      },
+      {
+        title: "AI 검토완료",
+        count: 24,
+        tone: "green",
+        items: [
+          ["고객센터 인력 보강", "CS지원팀", "주의", "06/18 마감"],
+          ["고객만족도 조사 용역", "전략기획팀", "정상", "06/19 마감"]
+        ]
+      },
+      {
+        title: "재무관리 검토중",
+        count: 20,
+        tone: "amber",
+        items: [
+          ["고객중심경영 대상 시상금", "고객전략팀", "위험", "06/17 마감"],
+          ["대외기관 위탁용역", "전략기획팀", "위험", "06/17 마감"]
+        ]
+      },
+      {
+        title: "현업 보완중",
+        count: 18,
+        tone: "purple",
+        items: [
+          ["고객중심경영 상패 제작", "고객전략팀", "보완요청", "06/16 마감"],
+          ["행사 운영 대행", "홍보팀", "보완요청", "06/16 마감"]
+        ]
+      },
+      {
+        title: "재검토 대기",
+        count: 18,
+        tone: "blue",
+        items: [
+          ["모바일 상담 시스템 개선", "시스템운영팀", "답변완료", "06/18"],
+          ["대외기관 위탁용역", "전략기획팀", "답변완료", "06/18"]
+        ]
+      },
+      {
+        title: "확정",
+        count: 32,
+        tone: "green",
+        items: [
+          ["콜센터 인프라 유지보수", "IT운영팀", "확정", "06/14 확정"],
+          ["교육 교재 제작", "인재개발팀", "확정", "06/13 확정"]
+        ]
+      }
     ];
 
     function renderCards(){
@@ -1097,6 +1298,24 @@
         <div class="card ${card.color}">
           <div class="label">${card.label}<span>${card.meta}</span></div>
           <div class="value">${card.value}<small>${card.unit}</small></div>
+        </div>
+      `).join("");
+    }
+
+    const statusStripEl = document.getElementById("statusStrip");
+
+    function renderStatusStrip(){
+      statusStripEl.innerHTML = statusBlocks.map((block, idx) => `
+        <div class="status-card" style="border-color:${block.tone === 'red' ? '#f4c7c7' : block.tone === 'amber' ? '#f8d7b2' : block.tone === 'green' ? '#cdefd8' : '#d8e4ff'}">
+          <div class="head">
+            <span style="color:${block.tone === 'red' ? '#dc2626' : block.tone === 'amber' ? '#f97316' : block.tone === 'green' ? '#16a34a' : '#2563eb'}">${block.title}</span>
+            <span class="count">${block.count}</span>
+          </div>
+          <div class="mini-box">
+            <div class="task">${block.items[0][0]}</div>
+            <div class="meta"><span>${block.items[0][1]}</span><span class="badge ${block.items[0][2] === '보완요청' ? 'amber' : block.items[0][2] === '신규검토' ? 'blue' : block.items[0][2] === '위험' ? 'red' : block.items[0][2] === '정상' ? 'green' : 'gray'}" style="min-width:unset;padding:2px 6px;">${block.items[0][2]}</span></div>
+            <div class="meta"><span>${block.items[0][3]}</span><span>→</span></div>
+          </div>
         </div>
       `).join("");
     }
@@ -1247,6 +1466,7 @@
     document.getElementById("runApiBtn").addEventListener("click", () => callAnswerApi(promptInput.value || "선택 건에 대한 1차 검토 브리프를 설명해줘."));
 
     renderCards();
+    renderStatusStrip();
     renderRows();
     updateDetail(selected);
     setTimeout(replayDemo, 150);
