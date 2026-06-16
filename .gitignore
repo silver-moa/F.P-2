@@ -1,0 +1,30 @@
+# Environment files
+.env
+.env.*
+
+# Secret / key material
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+*.der
+*.key.json
+*secret*
+*secrets*
+*credential*
+*credentials*
+*token*
+*password*
+
+# Personal / sensitive data files
+*personal*
+*private*
+*resident*
+*sensitive*
+*pii*
+
+# OS junk
+Thumbs.db
+.DS_Store
