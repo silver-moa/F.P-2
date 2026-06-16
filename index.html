@@ -169,7 +169,7 @@
     .board {
       min-height:0;
       display:grid;
-      grid-template-columns: 235px minmax(0,1fr) 350px;
+      grid-template-columns: 170px minmax(0,1fr) 340px;
       gap:10px;
     }
 
@@ -202,89 +202,47 @@
       border-bottom:1px solid #eef2f7;
     }
 
-    .role-tabs {
-      display:grid;
-      grid-template-columns:repeat(3, 1fr);
-      gap:0;
-      border:1px solid var(--line);
-      border-radius:14px;
-      overflow:hidden;
-      background:#fff;
-    }
-
-    .role-tab {
-      padding:10px 8px;
-      text-align:center;
-      border-right:1px solid var(--line);
-      font-size:12px;
-      color:#334155;
-      background:#fff;
-    }
-
-    .role-tab:last-child { border-right:0; }
-
-    .role-tab.active {
-      background:#2563eb;
-      color:#fff;
-      font-weight:700;
-    }
-
-    .menu-list {
-      display:grid;
-      gap:6px;
-    }
-
-    .menu-item {
-      display:flex;
-      align-items:center;
-      justify-content:space-between;
-      gap:10px;
-      padding:10px 10px;
-      border:1px solid var(--line);
-      border-radius:10px;
-      background:#fff;
-      font-size:12px;
-      color:#334155;
-    }
-
-    .menu-item.active {
-      background:#f8fbff;
-      color:#2563eb;
-      border-color:#d7e4ff;
-      font-weight:700;
-    }
-
-    .menu-item .count {
-      color:#64748b;
-      font-weight:600;
-    }
-
     .filters {
       display:flex;
       flex-direction:column;
-      gap:7px;
+      gap:6px;
     }
 
     .filter-item {
-      display:flex;
-      justify-content:space-between;
+      display:grid;
+      grid-template-columns:auto 1fr auto;
       align-items:center;
-      padding:8px 11px;
-      border-radius:12px;
+      gap:8px;
+      padding:8px 10px;
+      border-radius:8px;
       border:1px solid var(--line);
       background:#fff;
       font-size:12px;
       color:var(--text);
     }
 
+    .filter-item .box {
+      width:12px;
+      height:12px;
+      border-radius:2px;
+      border:2px solid #3b82f6;
+      background:#fff;
+    }
+
+    .filter-item.checked .box { background:#2563eb; box-shadow:inset 0 0 0 2px #fff; }
+    .filter-item.warn .box { border-color:#fb923c; }
+    .filter-item.attn .box { border-color:#f59e0b; }
+    .filter-item.new .box { border-color:#7c8ff7; }
+    .filter-item.ok .box { border-color:#86efac; }
+    .filter-item.wait .box { border-color:#9ca3af; }
+
     .filter-item.active {
-      background:linear-gradient(180deg,#f8fbff,#edf4ff);
-      border-color:#cfe0ff;
-      color:#1244ce;
+      background:#f8fbff;
+      border-color:#d7e4ff;
       font-weight:700;
     }
 
-    .filter-item span:last-child { color:var(--muted); }
+    .filter-item span:last-child { color:var(--muted); font-weight:600; }
 
     .filter-selects {
       display:grid;
@@ -379,64 +337,6 @@
     .card.amber .value { color:#f97316; }
     .card.green .value { color:var(--green); }
     .card.purple .value { color:#7c3aed; }
-
-    .status-strip {
-      display:grid;
-      grid-template-columns:repeat(6, minmax(0,1fr));
-      gap:8px;
-      margin-top:2px;
-    }
-
-    .status-card {
-      border:1px solid var(--line);
-      border-radius:14px;
-      background:#fff;
-      padding:6px 6px 5px;
-      min-height:58px;
-      display:flex;
-      flex-direction:column;
-      gap:4px;
-    }
-
-    .status-card .head {
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      font-size:11px;
-      font-weight:700;
-    }
-
-    .status-card .head .count {
-      color:var(--muted);
-      font-weight:600;
-      font-size:10px;
-    }
-
-    .mini-box {
-      border:1px solid #edf2f7;
-      border-radius:12px;
-      background:#fff;
-      padding:4px 6px 4px;
-      display:flex;
-      flex-direction:column;
-      gap:2px;
-      min-height:28px;
-    }
-
-    .mini-box .task {
-      font-size:9px;
-      color:#0f172a;
-      font-weight:600;
-      line-height:1.1;
-    }
-
-    .mini-box .meta {
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-      color:var(--muted);
-      font-size:8px;
-    }
 
     .table-panel {
       display:flex;
@@ -564,6 +464,7 @@
     .badge.green { color:var(--green); background:var(--green-weak); border-color:#bbf7d0; }
     .badge.gray { color:#64748b; background:#f1f5f9; border-color:#e2e8f0; }
     .badge.blue { color:var(--blue); background:var(--blue-weak); border-color:#cfe0ff; }
+    .badge.purple { color:#7c3aed; background:#f3e8ff; border-color:#e9d5ff; }
 
     .table-meta {
       display:flex;
@@ -599,13 +500,13 @@
 
     .charts {
       display:grid;
-      grid-template-columns: 1.08fr .92fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap:10px;
       min-height:0;
     }
 
     .chart-panel {
-      padding:12px 13px 10px;
+      padding:10px 11px 8px;
       display:flex;
       flex-direction:column;
       min-height:0;
@@ -662,7 +563,7 @@
     }
 
     .detail {
-      padding:12px 12px 10px;
+      padding:12px 10px 10px;
       display:flex;
       flex-direction:column;
       min-height:0;
@@ -839,7 +740,6 @@
       .app { width:100vw; }
       .board { grid-template-columns: 220px minmax(0,1fr) 340px; }
       .cards { grid-template-columns:repeat(3, minmax(0, 1fr)); }
-      .status-strip { grid-template-columns:repeat(3, minmax(0,1fr)); }
       .charts { grid-template-columns:1fr; }
     }
 
@@ -877,32 +777,21 @@
     <div class="board">
       <aside class="panel sidebar fade-in" id="sidebar">
         <div class="side-section">
-          <h3>역할 선택</h3>
-          <div class="role-tabs">
-            <div class="role-tab">현업담당자</div>
-            <div class="role-tab active">재무관리P</div>
-            <div class="role-tab">팀리드</div>
-          </div>
-        </div>
-
-        <div class="side-section">
-          <h3>업무 메뉴</h3>
-          <div class="menu-list">
-            <div class="menu-item"><span>내 신청건</span><span class="count"></span></div>
-            <div class="menu-item active"><span>검토 대기</span><span class="count">42</span></div>
-            <div class="menu-item"><span>보완 요청</span><span class="count">18</span></div>
-            <div class="menu-item"><span>질의/답변</span><span class="count">11</span></div>
-            <div class="menu-item"><span>AI 검토결과</span><span class="count"></span></div>
-            <div class="menu-item"><span>확정 이력</span><span class="count"></span></div>
-          </div>
-        </div>
-
-        <div class="side-section">
           <h3>필터 (AI 레벨)</h3>
           <div class="filters" id="quickFilters"></div>
         </div>
 
-        <div class="filter-selects">
+        <div class="side-section filter-selects">
+          <div class="field">
+            <label>분류/실</label>
+            <select>
+              <option>전체</option>
+              <option>소비자보호팀</option>
+              <option>보상기획팀</option>
+              <option>IT기획팀</option>
+              <option>고객지원팀</option>
+            </select>
+          </div>
           <div class="field">
             <label>분류/실</label>
             <select>
@@ -944,8 +833,6 @@
       <main class="main">
         <section class="cards" id="cards"></section>
 
-        <section class="status-strip" id="statusStrip"></section>
-
         <section class="panel table-panel" id="tablePanel">
           <div class="table-head">
             <div>
@@ -965,20 +852,16 @@
               <thead>
                 <tr>
                   <th>신청ID</th>
-                  <th>신규/기존</th>
+                  <th>상태</th>
                   <th>부서</th>
                   <th>업무명</th>
                   <th>계정과목</th>
-                  <th>P</th>
-                  <th>Q</th>
-                  <th>F</th>
-                  <th>신청금액(천원)</th>
-                  <th>전년실적비</th>
-                  <th>과거연평균 증가율</th>
-                  <th>신청증가율</th>
+                  <th>신청금액</th>
                   <th>신청초과폭</th>
                   <th>AI레벨</th>
-                  <th>주요증가요인</th>
+                  <th>담당자</th>
+                  <th>현업답변</th>
+                  <th>다음액션</th>
                 </tr>
               </thead>
               <tbody id="requestBody"></tbody>
@@ -1101,6 +984,42 @@
               <span><i class="legend-dot" style="background:#1d4ed8"></i>신청금액</span>
             </div>
           </article>
+
+          <article class="panel chart-panel" id="reasonPanel">
+            <div class="chart-top">
+              <div>
+                <h3>보완요청 사유 TOP 3</h3>
+                <div class="small">답변이 필요한 특이 사유를 우선 정리</div>
+              </div>
+              <button class="btn">자세히 보기</button>
+            </div>
+            <div class="chart">
+              <svg viewBox="0 0 580 250" preserveAspectRatio="none" aria-label="보완요청 사유 TOP 3">
+                <rect x="0" y="0" width="580" height="250" rx="16" fill="#fff"/>
+                <line x1="70" y1="70" x2="520" y2="70" stroke="#e5e7eb" stroke-width="1"/>
+                <line x1="70" y1="125" x2="520" y2="125" stroke="#e5e7eb" stroke-width="1"/>
+                <line x1="70" y1="180" x2="520" y2="180" stroke="#e5e7eb" stroke-width="1"/>
+                <rect x="70" y="45" width="330" height="24" rx="12" fill="#ef4444"/>
+                <rect x="70" y="100" width="250" height="24" rx="12" fill="#f97316"/>
+                <rect x="70" y="155" width="200" height="24" rx="12" fill="#f59e0b"/>
+                <g fill="#0f172a" font-size="12" font-weight="700">
+                  <text x="420" y="61">8건</text>
+                  <text x="340" y="116">6건</text>
+                  <text x="290" y="171">4건</text>
+                </g>
+                <g fill="#64748b" font-size="11">
+                  <text x="70" y="38">중복 사유 미제시</text>
+                  <text x="70" y="93">산출 근거 부족</text>
+                  <text x="70" y="148">계약/견적 근거 미첨부</text>
+                </g>
+              </svg>
+            </div>
+            <div class="chart-legend">
+              <span><i class="legend-dot" style="background:#ef4444"></i>중복 사유 미제시</span>
+              <span><i class="legend-dot" style="background:#f97316"></i>산출 근거 부족</span>
+              <span><i class="legend-dot" style="background:#f59e0b"></i>계약/견적 미첨부</span>
+            </div>
+          </article>
         </section>
       </main>
 
@@ -1175,26 +1094,22 @@
     };
 
     const rows = [
-      { id:"REQ-2026-0001", kind:"기존", dept:"소비자보호팀", task:"고객중심경영 대상 시상금", account:"회의비-기타", p:"500,000", q:"90", f:"1", amount:"45,000", prev:"+25.0%", avg:"+3.0%", rate:"+10.0%", over:"+7.0%p", badge:"위험", badgeClass:"red", reason:"가격상승" },
-      { id:"REQ-2026-0002", kind:"기존", dept:"소비자보호팀", task:"고객중심경영 상패 제작", account:"행사비-기타", p:"300,000", q:"30", f:"1", amount:"9,000", prev:"+12.5%", avg:"+2.0%", rate:"+12.5%", over:"+10.5%p", badge:"위험", badgeClass:"red", reason:"가격상승" },
-      { id:"REQ-2026-0003", kind:"기존", dept:"보상기획팀", task:"대외기관 위탁용역", account:"위탁용역수수료", p:"50,000,000", q:"1", f:"1", amount:"50,000", prev:"+8.3%", avg:"+2.0%", rate:"+13.0%", over:"+11.0%p", badge:"위험", badgeClass:"red", reason:"가격상승" },
-      { id:"REQ-2026-0004", kind:"기존", dept:"IT기획팀", task:"모바일 상담 시스템 개선", account:"시스템개발비", p:"-", q:"-", f:"-", amount:"120,000", prev:"+5.0%", avg:"+4.0%", rate:"+9.1%", over:"+5.1%p", badge:"위험", badgeClass:"red", reason:"빈도증가" },
-      { id:"REQ-2026-0005", kind:"기존", dept:"고객지원팀", task:"콜센터 교육 프로그램 운영", account:"교육훈련비", p:"200,000", q:"300", f:"4", amount:"24,000", prev:"-5.0%", avg:"+1.5%", rate:"0.0%", over:"-1.5%p", badge:"정상", badgeClass:"green", reason:"-" },
-      { id:"REQ-2026-0006", kind:"신규", dept:"마케팅팀", task:"신규 고객경험 캠페인", account:"광고선전비", p:"30,000,000", q:"1", f:"1", amount:"30,000", prev:"-", avg:"-", rate:"-", over:"-", badge:"신규검토", badgeClass:"blue", reason:"신규" },
-      { id:"REQ-2026-0007", kind:"기존", dept:"기획관리팀", task:"사무용 비품 구입", account:"비품구입비", p:"150,000", q:"40", f:"1", amount:"6,000", prev:"+0.0%", avg:"+0.5%", rate:"+0.0%", over:"-0.5%p", badge:"정상", badgeClass:"green", reason:"-" },
-      { id:"REQ-2026-0008", kind:"기존", dept:"고객지원팀", task:"상담사 채용 대행 수수료", account:"수수료-기타", p:"1,000,000", q:"20", f:"2", amount:"40,000", prev:"+20.0%", avg:"+2.5%", rate:"+22.2%", over:"+19.7%p", badge:"위험", badgeClass:"red", reason:"수량증가" },
-      { id:"REQ-2026-0009", kind:"기존", dept:"품질관리팀", task:"고객 만족도 조사 용역", account:"위탁용역수수료", p:"15,000,000", q:"1", f:"1", amount:"15,000", prev:"+18.0%", avg:"+2.0%", rate:"+18.0%", over:"+16.0%p", badge:"위험", badgeClass:"red", reason:"가격상승" },
-      { id:"REQ-2026-0010", kind:"기존", dept:"IT운영팀", task:"보안 솔루션 유지보수", account:"IT유지보수비", p:"10,000,000", q:"1", f:"1", amount:"10,500", prev:"+2.4%", avg:"+3.0%", rate:"+5.0%", over:"+2.0%p", badge:"주의", badgeClass:"amber", reason:"가격상승" },
+      { id:"REQ-2026-00128", status:"검토중", statusClass:"amber", dept:"고객전략팀", task:"고객중심경영 대상 시상금", account:"회의비-시상금", amount:"92,000,000", over:"+6.0%p", badge:"위험", badgeClass:"red", owner:"박재무P", reply:"답변대기", next:"질의 발송", avg:"+3.0%", rate:"+10.0%", reason:"가격상승" },
+      { id:"REQ-2026-00115", status:"보완요청", statusClass:"purple", dept:"전략기획팀", task:"대외기관 위탁용역", account:"용역비-외부위탁", amount:"85,000,000", over:"+4.7%p", badge:"위험", badgeClass:"red", owner:"이재무P", reply:"수정 요청", next:"수정 요청", avg:"+2.0%", rate:"+12.5%", reason:"수량증가" },
+      { id:"REQ-2026-00122", status:"검토중", statusClass:"amber", dept:"시스템운영팀", task:"모바일 상담 시스템 개선", account:"시스템구축비", amount:"76,400,000", over:"+2.3%p", badge:"주의", badgeClass:"amber", owner:"박재무P", reply:"답변완료", next:"검토 완료", avg:"+4.0%", rate:"+9.1%", reason:"빈도증가" },
+      { id:"REQ-2026-00103", status:"답변완료", statusClass:"blue", dept:"고객전략팀", task:"고객중심경영 상패 제작", account:"기타운영비", amount:"6,600,000", over:"+1.1%p", badge:"주의", badgeClass:"amber", owner:"박재무P", reply:"06/15 답변", next:"재검토", avg:"+2.0%", rate:"+12.5%", reason:"가격상승" },
+      { id:"REQ-2026-00098", status:"답변완료", statusClass:"blue", dept:"홍보팀", task:"행사 운영 대행", account:"행사비", amount:"15,000,000", over:"+0.9%p", badge:"정상", badgeClass:"green", owner:"이재무P", reply:"06/14 답변", next:"재검토", avg:"+1.5%", rate:"0.0%", reason:"-" },
+      { id:"REQ-2026-00086", status:"확정", statusClass:"green", dept:"인재개발팀", task:"교육 프로그램 운영", account:"교육비", amount:"12,000,000", over:"+0.2%p", badge:"정상", badgeClass:"green", owner:"박재무P", reply:"-", next:"답변 완료", avg:"+0.5%", rate:"+0.0%", reason:"-" },
+      { id:"REQ-2026-00035", status:"신규검토", statusClass:"blue", dept:"전략기획팀", task:"콜센터 인프라 유지보수", account:"시스템유지비", amount:"34,000,000", over:"+0.5%p", badge:"신규검토", badgeClass:"blue", owner:"박재무P", reply:"06/12 답변", next:"확정 가능", avg:"-", rate:"-", reason:"신규" },
     ];
 
     const quickFilters = [
-      ["전체", "128"],
-      ["위험", "12"],
-      ["주의", "31"],
-      ["신규검토", "18"],
-      ["정상", "67"],
-      ["외부지출", "42"],
-      ["PQF 불일치", "6"],
+      { label: "전체", count: "128", cls: "checked active" },
+      { label: "위험", count: "12", cls: "warn" },
+      { label: "주의", count: "31", cls: "attn" },
+      { label: "신규검토", count: "18", cls: "new" },
+      { label: "보완요청", count: "18", cls: "ok" },
+      { label: "답변대기", count: "11", cls: "wait" },
     ];
 
     const selected = rows[0];
@@ -1216,6 +1131,7 @@
     const detailPanel = document.getElementById("detailPanel");
     const trendPanel = document.getElementById("trendPanel");
     const causePanel = document.getElementById("causePanel");
+    const reasonPanel = document.getElementById("reasonPanel");
     const countLabel = document.getElementById("countLabel");
     const apiBtn = document.getElementById("apiBtn");
     const runApiBtn = document.getElementById("runApiBtn");
@@ -1302,20 +1218,12 @@
       `).join("");
     }
 
-    const statusStripEl = document.getElementById("statusStrip");
-
-    function renderStatusStrip(){
-      statusStripEl.innerHTML = statusBlocks.map((block, idx) => `
-        <div class="status-card" style="border-color:${block.tone === 'red' ? '#f4c7c7' : block.tone === 'amber' ? '#f8d7b2' : block.tone === 'green' ? '#cdefd8' : '#d8e4ff'}">
-          <div class="head">
-            <span style="color:${block.tone === 'red' ? '#dc2626' : block.tone === 'amber' ? '#f97316' : block.tone === 'green' ? '#16a34a' : '#2563eb'}">${block.title}</span>
-            <span class="count">${block.count}</span>
-          </div>
-          <div class="mini-box">
-            <div class="task">${block.items[0][0]}</div>
-            <div class="meta"><span>${block.items[0][1]}</span><span class="badge ${block.items[0][2] === '보완요청' ? 'amber' : block.items[0][2] === '신규검토' ? 'blue' : block.items[0][2] === '위험' ? 'red' : block.items[0][2] === '정상' ? 'green' : 'gray'}" style="min-width:unset;padding:2px 6px;">${block.items[0][2]}</span></div>
-            <div class="meta"><span>${block.items[0][3]}</span><span>→</span></div>
-          </div>
+    function renderQuickFilters(){
+      quickFiltersEl.innerHTML = quickFilters.map(item => `
+        <div class="filter-item ${item.cls}">
+          <span class="box"></span>
+          <span>${item.label}</span>
+          <span>${item.count}</span>
         </div>
       `).join("");
     }
@@ -1330,20 +1238,16 @@
       bodyEl.innerHTML = visibleRows.map((row, index) => `
         <tr data-id="${row.id}" class="${row.id === selected.id ? "selected" : ""}">
           <td><b>${row.id}</b></td>
-          <td>${row.kind}</td>
+          <td><span class="badge ${row.statusClass}">${row.status}</span></td>
           <td>${row.dept}</td>
           <td>${row.task}</td>
           <td>${row.account}</td>
-          <td>${row.p}</td>
-          <td>${row.q}</td>
-          <td>${row.f}</td>
           <td><b>${row.amount}</b></td>
-          <td>${row.prev}</td>
-          <td>${row.avg}</td>
-          <td>${row.rate}</td>
           <td><b style="color:${row.over.includes("-") ? "var(--green)" : "var(--red)"}">${row.over}</b></td>
           <td><span class="badge ${row.badgeClass}">${row.badge}</span></td>
-          <td>${row.reason}</td>
+          <td>${row.owner}</td>
+          <td>${row.reply}</td>
+          <td><span class="badge gray">${row.next}</span></td>
         </tr>
       `).join("");
 
@@ -1446,10 +1350,11 @@
       detailPanel.classList.toggle("visible", stage >= 2);
       trendPanel.classList.toggle("visible", stage >= 3);
       causePanel.classList.toggle("visible", stage >= 3);
+      reasonPanel.classList.toggle("visible", stage >= 3);
     }
 
     function replayDemo(){
-      [sidebar, tablePanel, detailPanel, trendPanel, causePanel].forEach(el => {
+      [sidebar, tablePanel, detailPanel, trendPanel, causePanel, reasonPanel].forEach(el => {
         el.classList.remove("visible");
       });
       steps.forEach((step, idx) => step.classList.toggle("is-on", idx === 0));
@@ -1465,11 +1370,120 @@
     document.getElementById("apiBtn").addEventListener("click", () => callAnswerApi(promptInput.value || "선택 건에 대한 1차 검토 브리프를 설명해줘."));
     document.getElementById("runApiBtn").addEventListener("click", () => callAnswerApi(promptInput.value || "선택 건에 대한 1차 검토 브리프를 설명해줘."));
 
+    renderQuickFilters();
     renderCards();
-    renderStatusStrip();
     renderRows();
     updateDetail(selected);
     setTimeout(replayDemo, 150);
+  </script>
+  <script>
+    (() => {
+      const quickFilters = [
+        { label: "전체", count: "128", cls: "checked active" },
+        { label: "위험", count: "12", cls: "warn" },
+        { label: "주의", count: "31", cls: "attn" },
+        { label: "신규검토", count: "18", cls: "new" },
+        { label: "보완요청", count: "18", cls: "ok" },
+        { label: "답변대기", count: "11", cls: "wait" },
+      ];
+
+      const rows = [
+        { id:"REQ-2026-00128", status:"검토중", statusClass:"amber", dept:"고객전략팀", task:"고객중심경영 대상 시상금", account:"회의비-시상금", amount:"92,000,000", over:"+6.0%p", badge:"위험", badgeClass:"red", owner:"박재무P", reply:"답변대기", next:"질의 발송" },
+        { id:"REQ-2026-00115", status:"보완요청", statusClass:"purple", dept:"전략기획팀", task:"대외기관 위탁용역", account:"용역비-외부위탁", amount:"85,000,000", over:"+4.7%p", badge:"위험", badgeClass:"red", owner:"이재무P", reply:"수정 요청", next:"수정 요청" },
+        { id:"REQ-2026-00122", status:"검토중", statusClass:"amber", dept:"시스템운영팀", task:"모바일 상담 시스템 개선", account:"시스템구축비", amount:"76,400,000", over:"+2.3%p", badge:"주의", badgeClass:"amber", owner:"박재무P", reply:"답변완료", next:"검토 완료" },
+        { id:"REQ-2026-00103", status:"답변완료", statusClass:"blue", dept:"고객전략팀", task:"고객중심경영 상패 제작", account:"기타운영비", amount:"6,600,000", over:"+1.1%p", badge:"주의", badgeClass:"amber", owner:"박재무P", reply:"06/15 답변", next:"재검토" },
+        { id:"REQ-2026-00098", status:"답변완료", statusClass:"blue", dept:"홍보팀", task:"행사 운영 대행", account:"행사비", amount:"15,000,000", over:"+0.9%p", badge:"정상", badgeClass:"green", owner:"이재무P", reply:"06/14 답변", next:"재검토" },
+        { id:"REQ-2026-00086", status:"확정", statusClass:"green", dept:"인재개발팀", task:"교육 프로그램 운영", account:"교육비", amount:"12,000,000", over:"+0.2%p", badge:"정상", badgeClass:"green", owner:"박재무P", reply:"-", next:"답변 완료" },
+        { id:"REQ-2026-00035", status:"신규검토", statusClass:"blue", dept:"전략기획팀", task:"콜센터 인프라 유지보수", account:"시스템유지비", amount:"34,000,000", over:"+0.5%p", badge:"신규검토", badgeClass:"blue", owner:"박재무P", reply:"06/12 답변", next:"확정 가능" },
+      ];
+
+      const kpis = [
+        { label:"총 신청건", value:"128", unit:"건", meta:"(128건)", color:"blue" },
+        { label:"재무관리 검토대기", value:"42", unit:"건", meta:"", color:"amber" },
+        { label:"현업 보완요청", value:"18", unit:"건", meta:"", color:"purple" },
+        { label:"답변대기", value:"11", unit:"건", meta:"", color:"blue" },
+        { label:"위험", value:"12", unit:"건", meta:"", color:"red" },
+        { label:"평균 신청초과폭", value:"+2.8%p", unit:"", meta:"(전사 기준 대비)", color:"green" },
+      ];
+
+      const quickFiltersEl = document.getElementById("quickFilters");
+      const cardsEl = document.getElementById("cards");
+      const bodyEl = document.getElementById("requestBody");
+      const countLabel = document.getElementById("countLabel");
+      const sidebar = document.getElementById("sidebar");
+      const tablePanel = document.getElementById("tablePanel");
+      const detailPanel = document.getElementById("detailPanel");
+      const trendPanel = document.getElementById("trendPanel");
+      const causePanel = document.getElementById("causePanel");
+      const reasonPanel = document.getElementById("reasonPanel");
+      const steps = [...document.querySelectorAll("#steps .step")];
+      const searchInput = document.getElementById("searchInput");
+      const searchBtn = document.getElementById("filterBtn");
+      const replayBtn = document.getElementById("replayBtn");
+      const apiBtn = document.getElementById("apiBtn");
+      const runApiBtn = document.getElementById("runApiBtn");
+
+      const selected = rows[0];
+      const renderQuickFilters = () => {
+        quickFiltersEl.innerHTML = quickFilters.map(item => `
+          <div class="filter-item ${item.cls}">
+            <span class="box"></span>
+            <span>${item.label}</span>
+            <span>${item.count}</span>
+          </div>
+        `).join("");
+      };
+
+      const renderCards = () => {
+        cardsEl.innerHTML = kpis.map(card => `
+          <div class="card ${card.color}">
+            <div class="label">${card.label}<span>${card.meta}</span></div>
+            <div class="value">${card.value}<small>${card.unit}</small></div>
+          </div>
+        `).join("");
+      };
+
+      const renderRows = (filter = "") => {
+        const q = filter.trim().toLowerCase();
+        const visible = rows.filter(row => !q || Object.values(row).some(v => String(v).toLowerCase().includes(q)));
+        bodyEl.innerHTML = visible.map(row => `
+          <tr class="${row.id === selected.id ? "selected" : ""}" data-id="${row.id}">
+            <td><b>${row.id}</b></td>
+            <td><span class="badge ${row.statusClass}">${row.status}</span></td>
+            <td>${row.dept}</td>
+            <td>${row.task}</td>
+            <td>${row.account}</td>
+            <td><b>${row.amount}</b></td>
+            <td><b style="color:${row.over.includes("-") ? "var(--green)" : "var(--red)"}">${row.over}</b></td>
+            <td><span class="badge ${row.badgeClass}">${row.badge}</span></td>
+            <td>${row.owner}</td>
+            <td>${row.reply}</td>
+            <td><span class="badge gray">${row.next}</span></td>
+          </tr>
+        `).join("");
+        countLabel.textContent = `(${visible.length} / 128건)`;
+      };
+
+      const reveal = () => {
+        [sidebar, tablePanel, detailPanel, trendPanel, causePanel, reasonPanel].forEach(el => el?.classList.add("visible"));
+        steps.forEach((step, idx) => step.classList.toggle("is-on", idx <= 3));
+      };
+
+      const runApi = () => {
+        window.scrollTo(0, 0);
+      };
+
+      renderQuickFilters();
+      renderCards();
+      renderRows();
+      reveal();
+
+      searchInput?.addEventListener("input", (e) => renderRows(e.target.value));
+      searchBtn?.addEventListener("click", () => renderRows(searchInput.value));
+      replayBtn?.addEventListener("click", reveal);
+      apiBtn?.addEventListener("click", runApi);
+      runApiBtn?.addEventListener("click", runApi);
+    })();
   </script>
 </body>
 </html>
