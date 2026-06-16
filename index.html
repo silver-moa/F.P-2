@@ -51,9 +51,9 @@
     }
 
     .topbar {
-      display:flex;
+      display:grid;
+      grid-template-columns:auto minmax(0, 1fr) auto;
       align-items:center;
-      justify-content:space-between;
       gap:16px;
       min-height:40px;
     }
@@ -88,16 +88,69 @@
       background:#fff;
     }
 
-    .step-strip {
+    .title-flow {
       display:flex;
-      gap:10px;
-      flex-wrap:wrap;
       align-items:center;
-      justify-content:space-between;
-      padding:8px 12px;
-      background:rgba(248,250,252,.85);
+      justify-content:center;
+      gap:10px;
+      flex-wrap:nowrap;
+      min-width:0;
+      overflow:hidden;
+    }
+
+    .flow-node {
+      display:flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 10px;
       border:1px solid var(--line);
-      border-radius:16px;
+      border-radius:999px;
+      background:#fff;
+      box-shadow:0 6px 16px rgba(15, 23, 42, 0.04);
+      white-space:nowrap;
+      font-size:12px;
+      color:#111827;
+      flex:0 0 auto;
+    }
+
+    .flow-node .ico {
+      width:30px;
+      height:30px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      font-size:15px;
+      font-weight:700;
+      border:1px solid transparent;
+      flex:0 0 auto;
+    }
+
+    .flow-node.blue .ico { color:#2563eb; background:#eff6ff; border-color:#bfdbfe; }
+    .flow-node.green .ico { color:#16a34a; background:#ecfdf5; border-color:#bbf7d0; }
+    .flow-node.orange .ico { color:#f97316; background:#fff7ed; border-color:#fed7aa; }
+    .flow-node.amber .ico { color:#d97706; background:#fffbeb; border-color:#fde68a; }
+
+    .flow-node span {
+      font-weight:700;
+    }
+
+    .flow-node small {
+      display:block;
+      margin-top:2px;
+      color:var(--muted);
+      font-size:10px;
+      font-weight:600;
+    }
+
+    .flow-arrow {
+      color:#9ca3af;
+      font-size:18px;
+      font-weight:700;
+      flex:0 0 auto;
+    }
+
+    .step-strip {
+      display:none;
     }
 
     .steps {
@@ -814,22 +867,21 @@
         <h1>비용계획 1차 검토 대시보드</h1>
         <p>현업 예산신청 · AI 이상 레벨링 · 현업 질의 후보</p>
       </div>
+      <div class="title-flow" aria-label="업무 흐름">
+        <div class="flow-node blue"><div class="ico">📝</div><div><span>현업 작성</span><small>입력</small></div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node green"><div class="ico">🤖</div><div><span>AI 1차 검토</span><small>비교·분류</small></div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node orange"><div class="ico">👤</div><div><span>재무관리 검토</span><small>담당자 확인</small></div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node amber"><div class="ico">💬</div><div><span>현업 보완</span><small>질의·답변</small></div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node blue"><div class="ico">🔍</div><div><span>재검토</span><small>재분석</small></div></div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-node green"><div class="ico">✓</div><div><span>확정</span><small>최종 정리</small></div></div>
+      </div>
       <div class="header-meta">
         <span class="chip">2026년 현업 예산신청 / 더미 데이터</span>
-        <span class="chip">정적 데모 · `/api/answer` 연결 지점 포함</span>
-      </div>
-    </div>
-
-    <div class="step-strip panel">
-      <div class="steps" id="steps">
-        <div class="step is-on"><b>1</b> 입력</div>
-        <div class="step"><b>2</b> 목록</div>
-        <div class="step"><b>3</b> 상세 브리프</div>
-        <div class="step"><b>4</b> 질의 응답</div>
-      </div>
-      <div class="demo-actions">
-        <button class="btn ghost" id="replayBtn">시연 다시보기</button>
-        <button class="btn primary" id="apiBtn">AI 분석 실행</button>
       </div>
     </div>
 
@@ -1457,20 +1509,8 @@
       reasonPanel.classList.toggle("visible", stage >= 3);
     }
 
-    function replayDemo(){
-      [sidebar, tablePanel, detailPanel, trendPanel, causePanel, reasonPanel].forEach(el => {
-        el.classList.remove("visible");
-      });
-      steps.forEach((step, idx) => step.classList.toggle("is-on", idx === 0));
-      setTimeout(() => setRevealStage(0), 120);
-      setTimeout(() => setRevealStage(1), 520);
-      setTimeout(() => setRevealStage(2), 980);
-      setTimeout(() => setRevealStage(3), 1500);
-    }
-
     document.getElementById("searchInput").addEventListener("input", (e) => renderRows(e.target.value));
     document.getElementById("filterBtn").addEventListener("click", () => renderRows(document.getElementById("searchInput").value));
-    document.getElementById("replayBtn").addEventListener("click", replayDemo);
     document.getElementById("apiBtn").addEventListener("click", () => callAnswerApi(promptInput.value || "선택 건에 대한 1차 검토 브리프를 설명해줘."));
     document.getElementById("runApiBtn").addEventListener("click", () => callAnswerApi(promptInput.value || "선택 건에 대한 1차 검토 브리프를 설명해줘."));
 
@@ -1478,7 +1518,6 @@
     renderCards();
     renderRows();
     updateDetail(selected);
-    setTimeout(replayDemo, 150);
   </script>
   <script>
     (() => {
