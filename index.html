@@ -281,6 +281,65 @@
       min-height:0;
     }
 
+    .summary-row {
+      display:grid;
+      grid-template-columns:repeat(6, minmax(0, 1fr));
+      gap:8px;
+      align-items:stretch;
+      opacity:0;
+      transform:translateY(10px);
+      transition:.45s ease;
+    }
+
+    .summary-row.visible { opacity:1; transform:translateY(0); }
+
+    .summary-card {
+      min-height:76px;
+      padding:12px 12px 11px;
+      border:1px solid var(--line);
+      border-radius:18px;
+      background:#fff;
+      box-shadow:var(--shadow);
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+
+    .summary-card .icon {
+      width:34px;
+      height:34px;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      color:#fff;
+      font-size:16px;
+      font-weight:700;
+      flex:0 0 auto;
+    }
+
+    .summary-card .meta {
+      color:#111827;
+      font-size:11px;
+      font-weight:600;
+      line-height:1.2;
+      display:flex;
+      flex-direction:column;
+      gap:3px;
+    }
+
+    .summary-card .meta b {
+      font-size:24px;
+      line-height:1;
+      letter-spacing:-0.04em;
+    }
+
+    .summary-card.blue .icon { background:#2563eb; }
+    .summary-card.orange .icon { background:#f97316; }
+    .summary-card.purple .icon { background:#7c3aed; }
+    .summary-card.red .icon { background:#ef4444; }
+    .summary-card.green .icon { background:#059669; }
+    .summary-card.teal .icon { background:#0f766e; }
+
     .cards {
       display:grid;
       grid-template-columns:repeat(6, minmax(0, 1fr));
@@ -831,7 +890,32 @@
       </aside>
 
       <main class="main">
-        <section class="cards" id="cards"></section>
+        <section class="summary-row visible" id="cards" aria-label="신청건 요약">
+          <div class="summary-card blue">
+            <div class="icon">📄</div>
+            <div class="meta">전체 신청건<b>128</b></div>
+          </div>
+          <div class="summary-card orange">
+            <div class="icon">⏱</div>
+            <div class="meta">재무관리 검토대기<b>42</b></div>
+          </div>
+          <div class="summary-card purple">
+            <div class="icon">💬</div>
+            <div class="meta">현업 보완요청<b>18</b></div>
+          </div>
+          <div class="summary-card blue">
+            <div class="icon">💭</div>
+            <div class="meta">답변대기<b>11</b></div>
+          </div>
+          <div class="summary-card red">
+            <div class="icon">!</div>
+            <div class="meta">위험<b>12</b></div>
+          </div>
+          <div class="summary-card green">
+            <div class="icon">📈</div>
+            <div class="meta">평균 신청초과폭<b>+2.8%p</b></div>
+          </div>
+        </section>
 
         <section class="panel table-panel" id="tablePanel">
           <div class="table-head">
@@ -1210,12 +1294,32 @@
     ];
 
     function renderCards(){
-      cardsEl.innerHTML = kpis.map(card => `
-        <div class="card ${card.color}">
-          <div class="label">${card.label}<span>${card.meta}</span></div>
-          <div class="value">${card.value}<small>${card.unit}</small></div>
+      cardsEl.innerHTML = `
+        <div class="summary-card blue">
+          <div class="icon">📄</div>
+          <div class="meta">전체 신청건<b>128</b></div>
         </div>
-      `).join("");
+        <div class="summary-card orange">
+          <div class="icon">⏱</div>
+          <div class="meta">재무관리 검토대기<b>42</b></div>
+        </div>
+        <div class="summary-card purple">
+          <div class="icon">💬</div>
+          <div class="meta">현업 보완요청<b>18</b></div>
+        </div>
+        <div class="summary-card blue">
+          <div class="icon">💭</div>
+          <div class="meta">답변대기<b>11</b></div>
+        </div>
+        <div class="summary-card red">
+          <div class="icon">!</div>
+          <div class="meta">위험<b>12</b></div>
+        </div>
+        <div class="summary-card green">
+          <div class="icon">📈</div>
+          <div class="meta">평균 신청초과폭<b>+2.8%p</b></div>
+        </div>
+      `;
     }
 
     function renderQuickFilters(){
@@ -1435,12 +1539,32 @@
       };
 
       const renderCards = () => {
-        cardsEl.innerHTML = kpis.map(card => `
-          <div class="card ${card.color}">
-            <div class="label">${card.label}<span>${card.meta}</span></div>
-            <div class="value">${card.value}<small>${card.unit}</small></div>
+        cardsEl.innerHTML = `
+          <div class="summary-card blue">
+            <div class="icon">📄</div>
+            <div class="meta">전체 신청건<b>128</b></div>
           </div>
-        `).join("");
+          <div class="summary-card orange">
+            <div class="icon">⏱</div>
+            <div class="meta">재무관리 검토대기<b>42</b></div>
+          </div>
+          <div class="summary-card purple">
+            <div class="icon">💬</div>
+            <div class="meta">현업 보완요청<b>18</b></div>
+          </div>
+          <div class="summary-card blue">
+            <div class="icon">💭</div>
+            <div class="meta">답변대기<b>11</b></div>
+          </div>
+          <div class="summary-card red">
+            <div class="icon">!</div>
+            <div class="meta">위험<b>12</b></div>
+          </div>
+          <div class="summary-card green">
+            <div class="icon">📈</div>
+            <div class="meta">평균 신청초과폭<b>+2.8%p</b></div>
+          </div>
+        `;
       };
 
       const renderRows = (filter = "") => {
